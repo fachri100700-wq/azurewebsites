@@ -1,0 +1,60 @@
+<main class="dash">
+  <header class="dash-header">
+    <h1>Report Dashboard</h1>
+    <a href="/" class="dash-link">Buka halaman download &rarr;</a>
+  </header>
+
+  <section class="dash-card">
+    <h2>Upload Report</h2>
+    {{#if success}}
+      <p class="alert ok">Report <strong>{{success}}</strong> berhasil diupload. Link: <a href="/report/{{success}}">{{baseUrl}}/report/{{success}}</a></p>
+    {{/if}}
+    {{#if error}}<p class="alert err">{{error}}</p>{{/if}}
+
+    <form class="upload-form" method="post" action="/dashboard/upload" enctype="multipart/form-data">
+      <div class="mat-field">
+        <label for="number">Nomor Dokumen</label>
+        <input id="number" name="reportNumber" type="text" maxlength="50" pattern="[A-Za-z0-9._\-]+" placeholder="mis. 1846119" required>
+      </div>
+      <div class="mat-field">
+        <label for="file">File Report (PDF)</label>
+        <input id="file" name="file" type="file" accept="application/pdf,.pdf" required>
+      </div>
+      <div class="mat-field">
+        <label for="date">Tanggal Dokumen</label>
+        <input id="date" name="reportDate" type="date" required>
+      </div>
+      <button type="submit" class="mat-btn">Upload</button>
+    </form>
+  </section>
+
+  <section class="dash-card">
+    <h2>Daftar Report</h2>
+    {{#if reports.length}}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>No. Dokumen</th><th>Tanggal</th><th>File</th><th>Link</th><th></th></tr>
+        </thead>
+        <tbody>
+          {{#each reports}}
+          <tr>
+            <td>{{number}}</td>
+            <td>{{displayDate date}}</td>
+            <td class="file-cell">{{originalName}}</td>
+            <td><a href="/report/{{number}}" target="_blank">/report/{{number}}</a></td>
+            <td>
+              <form method="post" action="/dashboard/{{number}}/delete" onsubmit="return confirm('Hapus report {{number}}?');">
+                <button type="submit" class="text-btn danger">Hapus</button>
+              </form>
+            </td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+    {{else}}
+      <p class="empty">Belum ada report.</p>
+    {{/if}}
+  </section>
+</main>
