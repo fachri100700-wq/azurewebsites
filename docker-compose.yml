@@ -1,0 +1,18 @@
+services:
+  report-portal:
+    build: .
+    container_name: report-portal
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      BRAND_NAME: Edox
+    volumes:
+      - uploads:/app/uploads
+      - data:/app/data
+      - ./public/img:/app/public/img:ro
+
+volumes:
+  uploads:
+  data:
