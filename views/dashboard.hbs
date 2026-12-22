@@ -43,10 +43,50 @@
             <td>{{displayDate date}}</td>
             <td class="file-cell">{{originalName}}</td>
             <td><a href="/validator/qrvalidator/{{number}}" target="_blank">/validator/qrvalidator/{{number}}</a></td>
-            <td>
-              <form method="post" action="/dashboard/{{number}}/delete" onsubmit="return confirm('Hapus report {{number}}?');">
-                <button type="submit" class="text-btn danger">Hapus</button>
-              </form>
+            <td class="row-actions">
+              <div class="row-actions-inner">
+                <details class="edit-report">
+                  <summary class="icon-btn action-icon edit-action" title="Edit" aria-label="Edit report">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path d="M12 20h9"></path>
+                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                    </svg>
+                  </summary>
+                  <div class="edit-overlay">
+                    <form class="edit-form" method="post" action="/dashboard/{{number}}/edit" enctype="multipart/form-data">
+                      <h3>Edit Report</h3>
+                      <button type="button" class="edit-close" aria-label="Tutup">&times;</button>
+                      <div class="mat-field">
+                        <label>Nomor Dokumen</label>
+                        <input name="reportNumber" type="text" maxlength="50" pattern="[A-Za-z0-9._\-]+" value="{{number}}" required>
+                      </div>
+                      <div class="mat-field">
+                        <label>Tanggal Dokumen</label>
+                        <input name="reportDate" type="date" value="{{date}}" required>
+                      </div>
+                      <div class="edit-file-field">
+                        <label for="file-{{@index}}">Ganti File PDF (opsional)</label>
+                        <input id="file-{{@index}}" name="file" type="file" accept="application/pdf,.pdf">
+                        <small>File lama: {{originalName}}</small>
+                      </div>
+                      <div class="edit-actions">
+                        <button type="button" class="text-btn edit-cancel">Batal</button>
+                        <button type="submit" class="mat-btn">Simpan</button>
+                      </div>
+                    </form>
+                  </div>
+                </details>
+                <form class="delete-form" method="post" action="/dashboard/{{number}}/delete" onsubmit="return confirm('Hapus report {{number}}?');">
+                  <button type="submit" class="icon-btn action-icon delete-action" title="Hapus" aria-label="Hapus report">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path d="M3 6h18"></path>
+                      <path d="M8 6V4h8v2"></path>
+                      <path d="M19 6l-1 14H6L5 6"></path>
+                      <path d="M10 11v5M14 11v5"></path>
+                    </svg>
+                  </button>
+                </form>
+              </div>
             </td>
           </tr>
           {{/each}}

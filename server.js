@@ -147,6 +147,51 @@ app.post('/dashboard/upload', (req, res) => {
   });
 });
 
+app.post('/dashboard/:no/edit', (req, res) => {
+  upload.single('file')(req, res, err => {
+    const fail = msg => {
+      if (req.file) fs.unlink(req.file.path, () => {});
+      res.redirect('/dashboard?err=' + encodeURIComponent(msg));
+    };
+    if (err) return fail(err.code === 'LIMIT_FILE_SIZE' ? 'Ukuran file maksimal 20 MB.' : err.message);
+
+    const oldNumber = cleanNumber(req.params.no);
+    const list = loadReports();
+    const idx = list.findIndex(r => r.number === oldNumber);
+    if (idx === -1) return fail('Report tidak ditemukan.');
+
+    const iso = (req.body.reportDate || '').toString();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return fail('Tanggal dokumen wajib diisi.');
+
+    const raw = (req.body.reportNumber || '').toString().trim();
+    const number = cleanNumber(raw);
+    if (!number) return fail('Nomor dokumen wajib diisi.');
+    if (number !== raw) return fail('Nomor dokumen hanya boleh berisi huruf, angka, titik, strip, atau underscore (maks 50 karakter).');
+    if (list.some(r => r.number === number && r.number !== oldNumber)) {
+      return fail(`Nomor dokumen ${number} sudah ada.`);
+    }
+
+    const oldStoredName = list[idx].storedName;
+    list[idx] = {
+      ...list[idx],
+      number,
+      date: iso,
+      ...(req.file ? {
+        originalName: req.file.originalname,
+        storedName: req.file.filename,
+        size: req.file.size,
+      } : {}),
+      uploadedAt: new Date().toISOString(),
+    };
+    saveReports(list);
+
+    if (req.file && oldStoredName !== req.file.filename) {
+      fs.unlink(path.join(UPLOAD_DIR, path.basename(oldStoredName)), () => {});
+    }
+    res.redirect('/dashboard?ok=' + encodeURIComponent(number));
+  });
+});
+
 app.post('/dashboard/:no/delete', (req, res) => {
   const list = loadReports();
   const idx = list.findIndex(r => r.number === cleanNumber(req.params.no));

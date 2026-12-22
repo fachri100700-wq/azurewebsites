@@ -12,5 +12,17 @@
 </head>
 <body>
   {{{body}}}
+  <script>
+    document.addEventListener('click', function (event) {
+      var close = event.target.closest('.edit-close, .edit-cancel');
+      if (close) {
+        close.closest('details.edit-report').removeAttribute('open');
+        return;
+      }
+      if (event.target.classList.contains('edit-overlay')) {
+        event.target.closest('details.edit-report').removeAttribute('open');
+      }
+    });
+  </script>
 </body>
 </html>

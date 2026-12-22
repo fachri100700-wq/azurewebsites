@@ -7,7 +7,7 @@ npm start          # http://localhost:3000
 ```
 
 ## Halaman
-- `/dashboard` : upload PDF + nomor dokumen + tanggal dokumen. Nomor dokumen harus unik.
+- `/dashboard` : upload, edit, dan hapus report; nomor dokumen harus unik. Pada edit, file PDF boleh diganti atau dikosongkan agar file lama dipertahankan.
 - `/report/<nomor>` : halaman download, nomor report terisi & terkunci (link ini yang dibagikan).
 - `/validator/qrvalidator` : halaman utama download dengan nomor report bisa diketik manual.
 - `/` : redirect ke `/validator/qrvalidator`.
