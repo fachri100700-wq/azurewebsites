@@ -4,7 +4,7 @@ services:
     container_name: report-portal
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "4000:3000"
     environment:
       PORT: 3000
       BRAND_NAME: Edox
