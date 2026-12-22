@@ -81,7 +81,7 @@ app.get('/validator/qrvalidator', (req, res) => {
   const number = cleanNumber(req.query.no);
   renderHome(res, { number, locked: Boolean(number) });
 });
-app.get('/report/:no', (req, res) => {
+app.get('/validator/qrvalidator/:no', (req, res) => {
   renderHome(res, { number: cleanNumber(req.params.no), locked: true });
 });
 
