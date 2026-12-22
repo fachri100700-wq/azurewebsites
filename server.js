@@ -51,7 +51,6 @@ const upload = multer({
     destination: UPLOAD_DIR,
     filename: (req, file, cb) => cb(null, crypto.randomBytes(16).toString('hex') + '.pdf'),
   }),
-  limits: { fileSize: 20 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     const ok = file.mimetype === 'application/pdf' && path.extname(file.originalname).toLowerCase() === '.pdf';
     cb(ok ? null : new Error('Hanya file PDF yang diperbolehkan.'), ok);
@@ -76,6 +75,9 @@ function renderHome(res, { number = '', date = '', locked = false, error = '' } 
 }
 
 app.get('/', (req, res) => {
+  res.redirect('/validator/qrvalidator');
+});
+app.get('/validator/qrvalidator', (req, res) => {
   const number = cleanNumber(req.query.no);
   renderHome(res, { number, locked: Boolean(number) });
 });
@@ -117,7 +119,6 @@ app.post('/dashboard/upload', (req, res) => {
       if (req.file) fs.unlink(req.file.path, () => {});
       res.redirect('/dashboard?err=' + encodeURIComponent(msg));
     };
-    if (err) return fail(err.code === 'LIMIT_FILE_SIZE' ? 'Ukuran file maksimal 20 MB.' : err.message);
     if (!req.file) return fail('Pilih file PDF terlebih dahulu.');
     const iso = (req.body.reportDate || '').toString();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return fail('Tanggal dokumen wajib diisi.');

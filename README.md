@@ -9,7 +9,8 @@ npm start          # http://localhost:3000
 ## Halaman
 - `/dashboard` : upload PDF + nomor dokumen + tanggal dokumen. Nomor dokumen harus unik.
 - `/report/<nomor>` : halaman download, nomor report terisi & terkunci (link ini yang dibagikan).
-- `/` : halaman download dengan nomor report bisa diketik manual.
+- `/validator/qrvalidator` : halaman utama download dengan nomor report bisa diketik manual.
+- `/` : redirect ke `/validator/qrvalidator`.
 
 File PDF disimpan di `uploads/` (nama acak), data di `data/reports.json`.
 
