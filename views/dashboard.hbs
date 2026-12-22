@@ -7,7 +7,7 @@
   <section class="dash-card">
     <h2>Upload Report</h2>
     {{#if success}}
-      <p class="alert ok">Report <strong>{{success}}</strong> berhasil diupload. Link: <a href="/report/{{success}}">{{baseUrl}}/report/{{success}}</a></p>
+      <p class="alert ok">Report <strong>{{success}}</strong> berhasil diupload. Link: <a href="/validator/qrvalidator/{{success}}">{{baseUrl}}/validator/qrvalidator/{{success}}</a></p>
     {{/if}}
     {{#if error}}<p class="alert err">{{error}}</p>{{/if}}
 
@@ -42,7 +42,7 @@
             <td>{{number}}</td>
             <td>{{displayDate date}}</td>
             <td class="file-cell">{{originalName}}</td>
-            <td><a href="/report/{{number}}" target="_blank">/report/{{number}}</a></td>
+            <td><a href="/validator/qrvalidator/{{number}}" target="_blank">/validator/qrvalidator/{{number}}</a></td>
             <td>
               <form method="post" action="/dashboard/{{number}}/delete" onsubmit="return confirm('Hapus report {{number}}?');">
                 <button type="submit" class="text-btn danger">Hapus</button>

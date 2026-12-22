@@ -86,6 +86,10 @@ app.get('/validator/qrvalidator/:no', (req, res) => {
 });
 
 app.post('/download', (req, res) => {
+  res.redirect(307, '/validator/qrvalidator');
+});
+
+app.post('/validator/qrvalidator', (req, res) => {
   const number = cleanNumber(req.body.reportNumber);
   const dateText = (req.body.reportDate || '').toString();
   const locked = req.body.locked === '1';
